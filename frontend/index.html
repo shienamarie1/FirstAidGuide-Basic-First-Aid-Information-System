@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7fbf9">
+  <title>FirstAid Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="FirstAid Guide home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9.25 3.5h5.5v5.75H20.5v5.5h-5.75V20.5h-5.5v-5.75H3.5v-5.5h5.75V3.5Z"/>
+          </svg>
+        </span>
+        <span>FirstAid<span>Guide</span></span>
+      </a>
+
+      <nav class="nav-list" aria-label="Primary navigation">
+        <button class="nav-item active" data-section="home">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 11.2 12 4l9 7.2v8.3a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-8.3Z"/></svg>
+          </span>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" data-section="guides">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19a1 1 0 0 1 1 1v15H7.5A2.5 2.5 0 0 0 5 20.5v-16Z"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H20v2H7.5A1.5 1.5 0 0 0 6 21.5 1.5 1.5 0 0 1 5 20.5Z"/></svg>
+          </span>
+          <span>First Aid Guides</span>
+        </button>
+        <button class="nav-item" data-section="emergency">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <span>Emergency Help</span>
+        </button>
+        <button class="nav-item" data-section="preparedness">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 8.5h16v11H4z"/><path d="M8 8.5V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2.5M12 12v4M10 14h4"/></svg>
+          </span>
+          <span>Preparedness</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <button class="settings-button" type="button" aria-label="Settings">
+        <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.55V19.6h-2v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.48 15a1.7 1.7 0 0 0-1.55-1H7.8v-2h.13a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.88l-.06-.06L10.5 7.64l.06.06a1.7 1.7 0 0 0 1.88.34 1.7 1.7 0 0 0 1-1.55V6.4h2v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.55 1h.09v2h-.09A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+        Settings
+      </button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="searchInput" type="search" placeholder="Search first aid topics..." autocomplete="off" aria-controls="guideGrid" aria-describedby="searchStatus">
+          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>×</button>
+          <kbd>⌘ K</kbd>
+        </label>
+        <div class="topbar-popover notification-popover">
+          <button class="notification-button" id="notificationButton" type="button" aria-label="Notifications" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></svg>
+            <span id="notificationDot"></span>
+          </button>
+          <div class="dropdown notification-dropdown" id="notificationDropdown">
+            <strong>Notifications</strong>
+            <div id="notificationList"></div>
+            <button type="button" id="markReadButton">Mark all as read</button>
+          </div>
+        </div>
+        <div class="topbar-popover profile-popover">
+          <button class="profile-button" id="profileButton" type="button" aria-label="Open profile" aria-expanded="false">
+            <span class="avatar">JM</span>
+            <span class="profile-text"><strong>Jamie Miles</strong><small>Personal account</small></span>
+            <svg viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg>
+          </button>
+          <div class="dropdown profile-dropdown" id="profileDropdown">
+            <button type="button" data-profile-action="profile">My profile</button>
+            <button type="button" data-profile-action="saved">Saved guides</button>
+            <button type="button" data-profile-action="settings">Preferences</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow">SATURDAY, NOVEMBER 30</p>
+            <h1>Good morning, Jamie</h1>
+            <p class="welcome-copy">How can we help you stay prepared today?</p>
+          </div>
+          <button class="emergency-button" id="emergencyButton" type="button">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M12 7v5l3 2"/></svg>
+            Emergency Help
+          </button>
+        </section>
+
+        <section class="hero-card">
+          <div class="hero-content">
+            <span class="hero-badge">QUICK START</span>
+            <h2>Be prepared for the unexpected.</h2>
+            <p>Learn essential first aid skills and respond confidently in everyday emergencies.</p>
+            <button class="primary-button" id="exploreButton" type="button">
+              Explore First Aid Guides
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="medical-kit">
+              <div class="kit-handle"></div>
+              <div class="kit-latch latch-left"></div>
+              <div class="kit-latch latch-right"></div>
+              <div class="kit-cross"><span></span><span></span></div>
+            </div>
+            <span class="spark spark-one">+</span>
+            <span class="spark spark-two">+</span>
+            <span class="spark spark-three">•</span>
+          </div>
+        </section>
+
+        <section class="symptom-section" id="symptom-checker">
+          <div class="symptom-panel">
+            <div class="symptom-heading">
+              <p class="eyebrow">QUICK TRIAGE</p>
+              <h2>What is happening?</h2>
+              <p>Choose a situation to find the most relevant first aid guide.</p>
+            </div>
+            <div class="symptom-options" role="list">
+              <button type="button" class="symptom-option" data-symptom="breathing">
+                <span>01</span>
+                <strong>Not breathing</strong>
+                <small>Unresponsive or trouble breathing</small>
+              </button>
+              <button type="button" class="symptom-option" data-symptom="bleeding">
+                <span>02</span>
+                <strong>Heavy bleeding</strong>
+                <small>Wound or severe blood loss</small>
+              </button>
+              <button type="button" class="symptom-option" data-symptom="burn">
+                <span>03</span>
+                <strong>Burn injury</strong>
+                <small>Heat, fire, or hot liquid</small>
+              </button>
+              <button type="button" class="symptom-option" data-symptom="choking">
+                <span>04</span>
+                <strong>Choking</strong>
+                <small>Cannot cough or breathe clearly</small>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block" id="guides">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">MOST USED</p>
+              <h2>Popular first aid guides</h2>
+              <p class="search-status" id="searchStatus" aria-live="polite"></p>
+            </div>
+            <button class="text-button" type="button" id="viewAllButton">View all guides <span>→</span></button>
+          </div>
+
+          <div class="guide-grid" id="guideGrid">
+            <article class="guide-card" data-title="CPR & chest compressions cardiac emergency" tabindex="0">
+              <div class="guide-illustration red">
+                <div class="pulse-icon">
+                  <svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>
+                </div>
+              </div>
+              <div class="guide-info">
+                <span class="guide-category">Emergency</span>
+                <h3>CPR & Chest Compressions</h3>
+                <p>For when someone is unresponsive and not breathing normally.</p>
+                <div class="guide-footer"><span>5 min read</span><button type="button" aria-label="Open CPR guide">→</button></div>
+              </div>
+            </article>
+
+            <article class="guide-card" data-title="bleeding wound cuts bandage" tabindex="0">
+              <div class="guide-illustration orange">
+                <div class="bandage-icon">
+                  <span></span><i></i><b></b>
+                </div>
+              </div>
+              <div class="guide-info">
+                <span class="guide-category">Injury</span>
+                <h3>Bleeding & Wounds</h3>
+                <p>How to control bleeding and protect a wound from infection.</p>
+                <div class="guide-footer"><span>4 min read</span><button type="button" aria-label="Open bleeding guide">→</button></div>
+              </div>
+            </article>
+
+            <article class="guide-card" data-title="burns heat fire skin" tabindex="0">
+              <div class="guide-illustration yellow">
+                <div class="burn-icon">
+                  <svg viewBox="0 0 24 24"><path d="M13.5 2.5c1 4-2 5.5-2 8.2 0 1.2.8 2.1 1.8 2.1 1.5 0 2.7-1.2 2.7-3.3 2.5 2.1 3.5 4.4 3.5 6.8A7.5 7.5 0 0 1 12 23a7.5 7.5 0 0 1-7.5-6.7c0-3.8 2.7-6.4 5.3-8.8.2 3 1.2 4.2 2.4 4.2.9 0 1.3-.8 1.3-1.7 0-2.1-.9-4.3 0-7.5Z"/></svg>
+                </div>
+              </div>
+              <div class="guide-info">
+                <span class="guide-category">Injury</span>
+                <h3>Burns</h3>
+                <p>Cool, cover, and assess burns before they cause further damage.</p>
+                <div class="guide-footer"><span>3 min read</span><button type="button" aria-label="Open burns guide">→</button></div>
+              </div>
+            </article>
+
+            <article class="guide-card" data-title="choking heimlich airway" tabindex="0">
+              <div class="guide-illustration blue">
+                <div class="choking-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/><path d="M5 21v-2a7 7 0 0 1 14 0v2M12 12v4"/></svg>
+                </div>
+              </div>
+              <div class="guide-info">
+                <span class="guide-category">Emergency</span>
+                <h3>Choking</h3>
+                <p>Recognize and respond to a blocked airway in adults and children.</p>
+                <div class="guide-footer"><span>4 min read</span><button type="button" aria-label="Open choking guide">→</button></div>
+              </div>
+            </article>
+
+            <article class="guide-card" data-title="shock faint dizziness collapse" tabindex="0">
+              <div class="guide-illustration purple">
+                <div class="condition-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 17h14"/></svg>
+                </div>
+              </div>
+              <div class="guide-info">
+                <span class="guide-category">Emergency</span>
+                <h3>Shock</h3>
+                <p>Recognize warning signs and keep the person safe until help arrives.</p>
+                <div class="guide-footer"><span>4 min read</span><button type="button" aria-label="Open shock guide">→</button></div>
+              </div>
+            </article>
+
+            <article class="guide-card" data-title="fracture broken bone sprain injury" tabindex="0">
+              <div class="guide-illustration blue">
+                <div class="condition-icon">
+                  <svg viewBox="0 0 24 24"><path d="M8 3v5l8 8v5M16 3v5l-8 8v5M6 8h4M14 16h4"/></svg>
+                </div>
+              </div>
+              <div class="guide-info">
+                <span class="guide-category">Injury</span>
+                <h3>Fractures & Sprains</h3>
+                <p>Limit movement and support an injured limb while waiting for care.</p>
+                <div class="guide-footer"><span>4 min read</span><button type="button" aria-label="Open fracture guide">→</button></div>
+              </div>
+            </article>
+
+            <article class="guide-card" data-title="allergic reaction allergy anaphylaxis" tabindex="0">
+              <div class="guide-illustration pink">
+                <div class="condition-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7c0 5 7 11 7 11s7-6 7-11a7 7 0 0 0-7-7Z"/><path d="M9 10h6M12 7v6"/></svg>
+                </div>
+              </div>
+              <div class="guide-info">
+                <span class="guide-category">Emergency</span>
+                <h3>Allergic Reactions</h3>
+                <p>Respond quickly to swelling, breathing trouble, or anaphylaxis.</p>
+                <div class="guide-footer"><span>5 min read</span><button type="button" aria-label="Open allergic reaction guide">→</button></div>
+              </div>
+            </article>
+
+            <article class="guide-card" data-title="nosebleed bleeding nose" tabindex="0">
+              <div class="guide-illustration orange">
+                <div class="condition-icon">
+                  <svg viewBox="0 0 24 24"><path d="M8 4c0 4 2 5 2 8v7h4v-7c0-3 2-4 2-8M12 12v7"/></svg>
+                </div>
+              </div>
+              <div class="guide-info">
+                <span class="guide-category">Common</span>
+                <h3>Nosebleeds</h3>
+                <p>Use safe head position and pressure to stop a nosebleed.</p>
+                <div class="guide-footer"><span>3 min read</span><button type="button" aria-label="Open nosebleed guide">→</button></div>
+              </div>
+            </article>
+
+            <article class="guide-card" data-title="heatstroke heat exhaustion hot" tabindex="0">
+              <div class="guide-illustration yellow">
+                <div class="condition-icon">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+                </div>
+              </div>
+              <div class="guide-info">
+                <span class="guide-category">Environmental</span>
+                <h3>Heat Exhaustion</h3>
+                <p>Cool the person and recognize signs of dangerous heat illness.</p>
+                <div class="guide-footer"><span>4 min read</span><button type="button" aria-label="Open heat guide">→</button></div>
+              </div>
+            </article>
+
+            <article class="guide-card" data-title="hypothermia cold exposure frostbite" tabindex="0">
+              <div class="guide-illustration mint">
+                <div class="condition-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 2v20M4 7l16 10M20 7 4 17M8 4l4 3 4-3M8 20l4-3 4 3"/></svg>
+                </div>
+              </div>
+              <div class="guide-info">
+                <span class="guide-category">Environmental</span>
+                <h3>Hypothermia</h3>
+                <p>Warm the person gradually and prevent further heat loss.</p>
+                <div class="guide-footer"><span>4 min read</span><button type="button" aria-label="Open hypothermia guide">→</button></div>
+              </div>
+            </article>
+
+            <article class="guide-card" data-title="poison overdose ingestion toxin" tabindex="0">
+              <div class="guide-illustration purple">
+                <div class="condition-icon">
+                  <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v5l-5 8v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3l-5-8V3"/><path d="M8 15h8"/></svg>
+                </div>
+              </div>
+              <div class="guide-info">
+                <span class="guide-category">Emergency</span>
+                <h3>Poisoning</h3>
+                <p>Identify the exposure and follow poison-control guidance safely.</p>
+                <div class="guide-footer"><span>5 min read</span><button type="button" aria-label="Open poisoning guide">→</button></div>
+              </div>
+            </article>
+
+            <article class="guide-card" data-title="seizure convulsion epilepsy" tabindex="0">
+              <div class="guide-illustration pink">
+                <div class="condition-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Z"/><path d="M8 9h8M9 12h6M10 15h4"/></svg>
+                </div>
+              </div>
+              <div class="guide-info">
+                <span class="guide-category">Emergency</span>
+                <h3>Seizures</h3>
+                <p>Protect the person and time the seizure without restraining them.</p>
+                <div class="guide-footer"><span>4 min read</span><button type="button" aria-label="Open seizure guide">→</button></div>
+              </div>
+            </article>
+          </div>
+          <p class="empty-state" id="emptyState">No guides match your search.</p>
+        </section>
+
+        <section class="preparedness-section" id="preparedness">
+          <div class="preparedness-card">
+            <div class="preparedness-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 8h16v12H4z"/><path d="M8 8V6a4 4 0 0 1 8 0v2M12 12v4M10 14h4"/></svg>
+            </div>
+            <div>
+              <p class="eyebrow">STAY READY</p>
+              <h2>Build your emergency kit</h2>
+              <p>A small kit can make a big difference. Check what you have and what you need.</p>
+            </div>
+            <button class="secondary-button" id="checklistButton" type="button">View checklist <span>→</span></button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="modal" id="emergencyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+    <div class="modal-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M12 7v5l3 2"/></svg>
+    </div>
+    <p class="eyebrow">EMERGENCY HELP</p>
+    <h2 id="modalTitle">Are you facing a life-threatening emergency?</h2>
+    <p>If someone is seriously injured or not breathing, call emergency services immediately.</p>
+    <a class="call-button" href="tel:911">
+      <svg viewBox="0 0 24 24"><path d="M7.2 2.8 10 7l-2.2 2.2a14.2 14.2 0 0 0 7 7L17 14l4.2 2.8-.8 3.4a2 2 0 0 1-2 1.6A16.8 16.8 0 0 1 2 5a2 2 0 0 1 1.6-2l3.6-.2Z"/></svg>
+      Call emergency services
+    </a>
+  </div>
+
+  <div class="modal guide-modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <button class="modal-close" id="guideModalClose" type="button" aria-label="Close">×</button>
+    <p class="eyebrow" id="guideModalCategory">FIRST AID GUIDE</p>
+    <h2 id="guideModalTitle"></h2>
+    <p id="guideModalSummary"></p>
+    <ol class="guide-steps" id="guideModalSteps"></ol>
+    <button type="button" class="save-guide-button" id="saveGuideButton">Save guide</button>
+  </div>
+
+  <div class="modal saved-guides-modal" id="savedGuidesModal" role="dialog" aria-modal="true" aria-labelledby="savedGuidesTitle">
+    <button class="modal-close" id="savedGuidesModalClose" type="button" aria-label="Close">×</button>
+    <p class="eyebrow">YOUR COLLECTION</p>
+    <h2 id="savedGuidesTitle">Saved guides</h2>
+    <div id="savedGuidesList" class="saved-guides-list"></div>
+  </div>
+
+  <div class="modal checklist-modal" id="checklistModal" role="dialog" aria-modal="true" aria-labelledby="checklistTitle">
+    <button class="modal-close" id="checklistModalClose" type="button" aria-label="Close">×</button>
+    <p class="eyebrow">EMERGENCY KIT</p>
+    <h2 id="checklistTitle">Preparedness checklist</h2>
+    <p>Mark the essentials you have ready. Your progress is saved on this device.</p>
+    <div class="kit-progress" aria-label="Kit preparation progress">
+      <div><span id="kitProgressBar"></span></div>
+      <strong id="kitProgressText">0 of 6 ready</strong>
+    </div>
+    <div class="checklist-items" id="checklistItems">
+      <label><input type="checkbox" value="bandages"><span>Bandages and gauze</span></label>
+      <label><input type="checkbox" value="gloves"><span>Disposable gloves</span></label>
+      <label><input type="checkbox" value="antiseptic"><span>Antiseptic wipes</span></label>
+      <label><input type="checkbox" value="pack"><span>Cold pack</span></label>
+      <label><input type="checkbox" value="list"><span>Emergency contact list</span></label>
+      <label><input type="checkbox" value="flashlight"><span>Flashlight and batteries</span></label>
+    </div>
+  </div>
+
+  <div class="modal profile-modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <button class="modal-close" id="profileModalClose" type="button" aria-label="Close">×</button>
+    <p class="eyebrow">PERSONAL ACCOUNT</p>
+    <h2 id="profileModalTitle">My profile</h2>
+    <div class="profile-summary">
+      <span class="avatar profile-modal-avatar">JM</span>
+      <div>
+        <strong id="profileModalName">Jamie Miles</strong>
+        <small>Personal account</small>
+      </div>
+    </div>
+    <form id="profileForm" class="profile-form">
+      <label>
+        <span>Display name</span>
+        <input id="displayNameInput" type="text" name="displayName" value="Jamie Miles" minlength="2" maxlength="40" required>
+      </label>
+      <label>
+        <span>Email address</span>
+        <input id="emailInput" type="email" name="email" value="" placeholder="you@example.com">
+      </label>
+      <label>
+        <span>Account preference</span>
+        <select id="accountPreference" name="preference">
+          <option value="personal">Personal account</option>
+          <option value="family">Family account</option>
+          <option value="student">Student account</option>
+        </select>
+      </label>
+      <button class="auth-submit" type="submit">Save profile</button>
+    </form>
+  </div>
+
+  <div class="modal settings-modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <button class="modal-close" id="settingsModalClose" type="button" aria-label="Close">×</button>
+    <p class="eyebrow">APP PREFERENCES</p>
+    <h2 id="settingsModalTitle">Settings</h2>
+
+    <form id="settingsForm" class="settings-form">
+      <div class="settings-section">
+        <h3>Appearance</h3>
+        <label>
+          <span>Theme</span>
+          <select id="themeSetting" name="theme">
+            <option value="light">Light</option>
+            <option value="soft">Soft green</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <label class="switch-row">
+          <span>
+            <strong>Reduce motion</strong>
+            <small>Minimize interface animations</small>
+          </span>
+          <input id="reduceMotionSetting" type="checkbox" name="reduceMotion">
+        </label>
+      </div>
+
+      <div class="settings-section">
+        <h3>Notifications</h3>
+        <label class="switch-row">
+          <span>
+            <strong>App notifications</strong>
+            <small>Receive preparedness reminders</small>
+          </span>
+          <input id="notificationsSetting" type="checkbox" name="notifications" checked>
+        </label>
+        <label class="switch-row">
+          <span>
+            <strong>Emergency kit reminder</strong>
+            <small>Remind me every six months</small>
+          </span>
+          <input id="kitReminderSetting" type="checkbox" name="kitReminder" checked>
+        </label>
+      </div>
+
+      <div class="settings-section">
+        <h3>Emergency</h3>
+        <label>
+          <span>Default emergency number</span>
+          <input id="emergencyNumberSetting" type="tel" name="emergencyNumber" value="911" inputmode="tel">
+        </label>
+        <label class="switch-row">
+          <span>
+            <strong>Confirm before calling</strong>
+            <small>Show the emergency confirmation first</small>
+          </span>
+          <input id="confirmCallSetting" type="checkbox" name="confirmCall" checked>
+        </label>
+      </div>
+
+      <div class="settings-actions">
+        <button type="button" class="reset-settings-button" id="resetSettingsButton">Reset</button>
+        <button type="submit" class="auth-submit">Save settings</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
