@@ -1173,7 +1173,18 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
   scroll-behavior: auto !important;
   transition-duration: 0.01ms !important;
 }
+/* Profile modal buttons in dark mode */
+body.theme-dark .profile-modal button {
+  color: #edf5f1;
+  background: #29483d;
+  border-color: #486357;
+}
 
+body.theme-dark .profile-modal button:hover {
+  color: #ffffff;
+  background: #35604f;
+  border-color: #5b8974;
+}
 
 .guide-steps {
   display: grid;
