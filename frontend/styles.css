@@ -1144,6 +1144,31 @@ body.theme-dark .reset-settings-button {
   background: #29483d;
   border-color: #486357;
 }
+
+/* Profile modal dark mode */
+body.theme-dark .profile-summary {
+  background: #1d3029;
+  border-color: #365047;
+}
+
+body.theme-dark .profile-form label > span {
+  color: #edf5f1;
+}
+
+body.theme-dark .profile-form input,
+body.theme-dark .profile-form select {
+  color: #edf5f1;
+  background: #22362f;
+  border-color: #486357;
+}
+
+body.theme-dark .profile-form input::placeholder {
+  color: #a9bbb2;
+}
+
+body.theme-dark .profile-modal-avatar {
+  color: #fff;
+}
 body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after {
   scroll-behavior: auto !important;
   transition-duration: 0.01ms !important;
