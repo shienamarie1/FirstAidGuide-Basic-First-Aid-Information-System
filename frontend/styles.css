@@ -1064,18 +1064,85 @@ button, a { -webkit-tap-highlight-color: transparent; }
   cursor: pointer;
 }
 
-body.theme-soft { --page: #eef5f1; --green-pale: #dcebe4; }
-body.theme-dark { --ink: #edf5f1; --muted: #abbab4; --page: #182520; --line: #30443d; --white: #22362f; background: #182520; }
-body.theme-dark .sidebar, body.theme-dark .topbar, body.theme-dark .guide-card,
-body.theme-dark .preparedness-card, body.theme-dark .symptom-panel,
-body.theme-dark .dropdown, body.theme-dark .modal {
+body.theme-soft {
+  --page: #eef5f1;
+  --green-pale: #dcebe4;
+}
+
+body.theme-dark {
+  --ink: #edf5f1;
+  --muted: #b8c9c1;
+  --green: #78c5a9;
+  --green-dark: #5da98e;
+  --green-pale: #29483d;
+  --page: #182520;
+  --line: #3a5147;
+  --white: #22362f;
+  background: var(--page);
+}
+
+body.theme-dark .sidebar,
+body.theme-dark .topbar,
+body.theme-dark .guide-card,
+body.theme-dark .preparedness-card,
+body.theme-dark .symptom-panel,
+body.theme-dark .dropdown,
+body.theme-dark .modal {
   color: var(--ink);
   background: #22362f;
 }
-body.theme-dark .search-box, body.theme-dark .notification-button,
-body.theme-dark .symptom-option, body.theme-dark .settings-section {
+
+body.theme-dark .search-box,
+body.theme-dark .notification-button,
+body.theme-dark .symptom-option,
+body.theme-dark .settings-section {
+  color: var(--ink);
   background: #1d3029;
   border-color: #365047;
+}
+
+body.theme-dark .guide-category,
+body.theme-dark .guide-info p,
+body.theme-dark .guide-footer,
+body.theme-dark .symptom-option span,
+body.theme-dark .symptom-option small,
+body.theme-dark .profile-text small,
+body.theme-dark .notification-dropdown p,
+body.theme-dark .notification-item,
+body.theme-dark .notification-item small,
+body.theme-dark .saved-guide-empty,
+body.theme-dark .settings-section label,
+body.theme-dark .profile-form label > span,
+body.theme-dark .guide-steps li {
+  color: #c4d2cc;
+}
+
+/* Settings modal dark mode */
+body.theme-dark .settings-section {
+  background: #1d3029;
+  border-color: #365047;
+}
+
+body.theme-dark .settings-section > label > span,
+body.theme-dark .switch-row strong {
+  color: #edf5f1;
+}
+
+body.theme-dark .switch-row small {
+  color: #b8c9c1;
+}
+
+body.theme-dark .settings-section select,
+body.theme-dark .settings-section input[type="tel"] {
+  color: #edf5f1;
+  background: #22362f;
+  border-color: #486357;
+}
+
+body.theme-dark .reset-settings-button {
+  color: #edf5f1;
+  background: #29483d;
+  border-color: #486357;
 }
 body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after {
   scroll-behavior: auto !important;
