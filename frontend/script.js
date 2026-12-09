@@ -37,8 +37,8 @@ const guideKnowledge = {
       "Call emergency services or ask someone else to call.",
       "Place the heel of your hand in the center of the chest and begin firm compressions.",
       "Push hard and fast at a depth and rate recommended by emergency professionals.",
-      "Use an AED as soon as one is available and follow its prompts."
-    ]
+      "Use an AED as soon as one is available and follow its prompts.",
+    ],
   },
   bleeding: {
     title: "Bleeding & Wounds",
@@ -48,8 +48,8 @@ const guideKnowledge = {
       "Apply firm, continuous pressure using clean cloth or gauze.",
       "Do not remove soaked dressings; add more layers on top if needed.",
       "Keep the injured area still and elevate it only if it does not cause more pain.",
-      "For severe or uncontrolled bleeding, call emergency services immediately."
-    ]
+      "For severe or uncontrolled bleeding, call emergency services immediately.",
+    ],
   },
   burns: {
     title: "Burns",
@@ -59,41 +59,44 @@ const guideKnowledge = {
       "Cool the burn with cool running water for at least 20 minutes.",
       "Remove jewelry or tight items only if they are not stuck to the burn.",
       "Cover the burn loosely with clean, non-fluffy material.",
-      "Do not apply ice, creams, or adhesive dressings to the burn."
-    ]
+      "Do not apply ice, creams, or adhesive dressings to the burn.",
+    ],
   },
   choking: {
     title: "Choking",
     category: "Emergency",
-    summary: "Recognize and respond to a blocked airway in adults and children.",
+    summary:
+      "Recognize and respond to a blocked airway in adults and children.",
     steps: [
       "Ask if the person is choking and can speak or cough.",
       "If the person cannot cough or breathe, call emergency services.",
       "Give five back blows, followed by five abdominal thrusts, until the airway clears.",
-      "If the person becomes unresponsive, begin CPR and use an AED if available."
-    ]
+      "If the person becomes unresponsive, begin CPR and use an AED if available.",
+    ],
   },
   shock: {
     title: "Shock",
     category: "Emergency",
-    summary: "Recognize warning signs and help maintain circulation until help arrives.",
+    summary:
+      "Recognize warning signs and help maintain circulation until help arrives.",
     steps: [
       "Call emergency services if the person is pale, confused, breathing rapidly, or losing consciousness.",
       "Have the person lie down and keep them comfortable.",
       "Control severe bleeding and loosen tight clothing.",
-      "Keep the person warm and do not give food or drink."
-    ]
+      "Keep the person warm and do not give food or drink.",
+    ],
   },
   fracture: {
     title: "Fractures & Sprains",
     category: "Injury",
-    summary: "Support an injured limb and reduce movement until professional care is available.",
+    summary:
+      "Support an injured limb and reduce movement until professional care is available.",
     steps: [
       "Keep the injured area still and avoid trying to straighten it.",
       "Apply a wrapped cold pack for up to 20 minutes.",
       "Support the limb with a pad or improvised splint only if movement can be reduced safely.",
-      "Seek urgent care if circulation, sensation, or movement is reduced."
-    ]
+      "Seek urgent care if circulation, sensation, or movement is reduced.",
+    ],
   },
   allergy: {
     title: "Allergic Reactions",
@@ -103,8 +106,8 @@ const guideKnowledge = {
       "Call emergency services immediately for facial swelling, wheezing, or trouble breathing.",
       "Help the person use their prescribed epinephrine auto-injector if available.",
       "Keep the person lying flat and on their side if they are vomiting.",
-      "Use additional doses only according to the device instructions or emergency guidance."
-    ]
+      "Use additional doses only according to the device instructions or emergency guidance.",
+    ],
   },
   nosebleed: {
     title: "Nosebleeds",
@@ -114,8 +117,8 @@ const guideKnowledge = {
       "Sit upright and lean slightly forward to prevent blood from entering the throat.",
       "Pinch the soft part of the nose continuously for 10 minutes.",
       "Avoid blowing or probing the nose.",
-      "Call for help if bleeding is heavy or does not stop after 20 minutes."
-    ]
+      "Call for help if bleeding is heavy or does not stop after 20 minutes.",
+    ],
   },
   heat: {
     title: "Heat Exhaustion",
@@ -125,8 +128,8 @@ const guideKnowledge = {
       "Move the person to shade or a cool, air-conditioned place.",
       "Remove excess clothing and apply cool packs or damp cloths.",
       "Offer small sips of water if the person is fully alert.",
-      "Call emergency services if consciousness decreases or symptoms worsen."
-    ]
+      "Call emergency services if consciousness decreases or symptoms worsen.",
+    ],
   },
   hypothermia: {
     title: "Hypothermia",
@@ -136,19 +139,20 @@ const guideKnowledge = {
       "Move the person indoors or to a sheltered, warm area.",
       "Remove wet clothing and cover the person with blankets.",
       "Warm the center of the body first: chest, neck, head, and groin.",
-      "Call emergency services and do not give alcohol or vigorous massage."
-    ]
+      "Call emergency services and do not give alcohol or vigorous massage.",
+    ],
   },
   poisoning: {
     title: "Poisoning",
     category: "Emergency",
-    summary: "Keep the person safe and obtain specialist poison-control advice.",
+    summary:
+      "Keep the person safe and obtain specialist poison-control advice.",
     steps: [
       "Move away from the source of poison without risking your own exposure.",
       "Call emergency services or a poison center and provide the substance details.",
       "Do not induce vomiting unless instructed by a professional.",
-      "Keep the packaging and follow the emergency responder's instructions."
-    ]
+      "Keep the packaging and follow the emergency responder's instructions.",
+    ],
   },
   seizure: {
     title: "Seizures",
@@ -158,9 +162,9 @@ const guideKnowledge = {
       "Protect the person from nearby hazards and clear hard objects away.",
       "Place something soft under the head and turn the person onto their side after movement stops.",
       "Do not restrain the person or place anything in their mouth.",
-      "Call emergency services if the seizure lasts more than five minutes or the person is injured."
-    ]
-  }
+      "Call emergency services if the seizure lasts more than five minutes or the person is injured.",
+    ],
+  },
 };
 
 function setMenu(open) {
@@ -187,7 +191,9 @@ function setGuideModal(open, guideId) {
       .map((step) => `<li>${step}</li>`)
       .join("");
     const saved = getSavedGuides();
-    saveGuideButton.textContent = saved.includes(guideId) ? "Remove from saved guides" : "Save guide";
+    saveGuideButton.textContent = saved.includes(guideId)
+      ? "Remove from saved guides"
+      : "Save guide";
     saveGuideButton.classList.toggle("saved", saved.includes(guideId));
   }
   guideModal.classList.toggle("visible", open);
@@ -217,11 +223,16 @@ function setSettingsModal(open) {
   if (open) {
     const settings = getSettings();
     document.getElementById("themeSetting").value = settings.theme;
-    document.getElementById("reduceMotionSetting").checked = settings.reduceMotion;
-    document.getElementById("notificationsSetting").checked = settings.notifications;
-    document.getElementById("kitReminderSetting").checked = settings.kitReminder;
-    document.getElementById("emergencyNumberSetting").value = settings.emergencyNumber;
-    document.getElementById("confirmCallSetting").checked = settings.confirmCall;
+    document.getElementById("reduceMotionSetting").checked =
+      settings.reduceMotion;
+    document.getElementById("notificationsSetting").checked =
+      settings.notifications;
+    document.getElementById("kitReminderSetting").checked =
+      settings.kitReminder;
+    document.getElementById("emergencyNumberSetting").value =
+      settings.emergencyNumber;
+    document.getElementById("confirmCallSetting").checked =
+      settings.confirmCall;
   }
   settingsModal.classList.toggle("visible", open);
   overlay.classList.toggle("visible", open);
@@ -235,10 +246,13 @@ function getSettings() {
     notifications: true,
     kitReminder: true,
     emergencyNumber: "911",
-    confirmCall: true
+    confirmCall: true,
   };
   try {
-    return { ...defaults, ...JSON.parse(localStorage.getItem("firstAidSettings") || "{}") };
+    return {
+      ...defaults,
+      ...JSON.parse(localStorage.getItem("firstAidSettings") || "{}"),
+    };
   } catch {
     return defaults;
   }
@@ -249,7 +263,8 @@ function applySettings(settings) {
   if (settings.theme === "soft") document.body.classList.add("theme-soft");
   if (settings.theme === "dark") document.body.classList.add("theme-dark");
   if (settings.reduceMotion) document.body.classList.add("reduce-motion");
-  document.querySelector(".call-button").href = `tel:${settings.emergencyNumber}`;
+  document.querySelector(".call-button").href =
+    `tel:${settings.emergencyNumber}`;
 }
 
 function getSavedGuides() {
@@ -276,19 +291,22 @@ function renderSavedGuides() {
   const list = document.getElementById("savedGuidesList");
   const ids = getSavedGuides();
   if (!ids.length) {
-    list.innerHTML = '<div class="saved-guide-empty">No saved guides yet. Open a guide and choose “Save guide”.</div>';
+    list.innerHTML =
+      '<div class="saved-guide-empty">No saved guides yet. Open a guide and choose “Save guide”.</div>';
     return;
   }
-  list.innerHTML = ids.map((id) => {
-    const guide = guideKnowledge[id];
-    return `<div class="saved-guide-item">
+  list.innerHTML = ids
+    .map((id) => {
+      const guide = guideKnowledge[id];
+      return `<div class="saved-guide-item">
       <div><strong>${guide.title}</strong><small>${guide.category} guide</small></div>
       <div class="saved-guide-actions">
         <button type="button" data-open-guide="${id}">Open</button>
         <button type="button" data-remove-guide="${id}">Remove</button>
       </div>
     </div>`;
-  }).join("");
+    })
+    .join("");
 
   list.querySelectorAll("[data-open-guide]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -298,7 +316,9 @@ function renderSavedGuides() {
   });
   list.querySelectorAll("[data-remove-guide]").forEach((button) => {
     button.addEventListener("click", () => {
-      setSavedGuides(getSavedGuides().filter((id) => id !== button.dataset.removeGuide));
+      setSavedGuides(
+        getSavedGuides().filter((id) => id !== button.dataset.removeGuide),
+      );
       renderSavedGuides();
       showToast("Guide removed");
     });
@@ -311,7 +331,7 @@ function getProfile() {
       name: "Jamie Miles",
       email: "",
       preference: "personal",
-      ...JSON.parse(localStorage.getItem("firstAidProfile") || "{}")
+      ...JSON.parse(localStorage.getItem("firstAidProfile") || "{}"),
     };
   } catch {
     return { name: "Jamie Miles", email: "", preference: "personal" };
@@ -319,28 +339,42 @@ function getProfile() {
 }
 
 function initials(name) {
-  return name.split(/\s+/).filter(Boolean).slice(0, 2)
-    .map((part) => part[0].toUpperCase()).join("") || "JM";
+  return (
+    name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0].toUpperCase())
+      .join("") || "JM"
+  );
 }
 
 function updateProfileDisplay(profile) {
   document.querySelector(".profile-text strong").textContent = profile.name;
   document.querySelector(".profile-text small").textContent =
-    profile.preference === "personal" ? "Personal account" :
-    profile.preference === "family" ? "Family account" : "Student account";
+    profile.preference === "personal"
+      ? "Personal account"
+      : profile.preference === "family"
+        ? "Family account"
+        : "Student account";
   document.querySelector(".avatar").textContent = initials(profile.name);
-  document.querySelector(".profile-modal-avatar").textContent = initials(profile.name);
+  document.querySelector(".profile-modal-avatar").textContent = initials(
+    profile.name,
+  );
   document.getElementById("profileModalName").textContent = profile.name;
   const greetingName = document.querySelector(".welcome-row h1");
-  if (greetingName) greetingName.textContent = `Good morning, ${profile.name.split(/\s+/)[0]}`;
+  if (greetingName)
+    greetingName.textContent = `Good morning, ${profile.name.split(/\s+/)[0]}`;
 }
-
 
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("visible");
   window.clearTimeout(showToast.timeout);
-  showToast.timeout = window.setTimeout(() => toast.classList.remove("visible"), 2400);
+  showToast.timeout = window.setTimeout(
+    () => toast.classList.remove("visible"),
+    2400,
+  );
 }
 
 function closeDropdowns() {
@@ -350,7 +384,9 @@ function closeDropdowns() {
   profileButton.setAttribute("aria-expanded", "false");
 }
 
-menuButton.addEventListener("click", () => setMenu(!sidebar.classList.contains("open")));
+menuButton.addEventListener("click", () =>
+  setMenu(!sidebar.classList.contains("open")),
+);
 overlay.addEventListener("click", () => {
   setMenu(false);
   setModal(false);
@@ -375,7 +411,9 @@ guideModalClose.addEventListener("click", () => setGuideModal(false));
 checklistModalClose.addEventListener("click", () => setChecklistModal(false));
 profileModalClose.addEventListener("click", () => setProfileModal(false));
 settingsModalClose.addEventListener("click", () => setSettingsModal(false));
-savedGuidesModalClose.addEventListener("click", () => setSavedGuidesModal(false));
+savedGuidesModalClose.addEventListener("click", () =>
+  setSavedGuidesModal(false),
+);
 
 document.addEventListener("keydown", (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -403,8 +441,10 @@ function runGuideSearch() {
       card.dataset.title,
       card.querySelector("h3")?.textContent,
       card.querySelector("p")?.textContent,
-      card.querySelector(".guide-category")?.textContent
-    ].join(" ").toLowerCase();
+      card.querySelector(".guide-category")?.textContent,
+    ]
+      .join(" ")
+      .toLowerCase();
     const matchesQuery = terms.every((term) => searchableText.includes(term));
     card.hidden = !matchesQuery;
     if (matchesQuery) matches += 1;
@@ -419,7 +459,9 @@ function runGuideSearch() {
     ? `No guides match “${searchInput.value.trim()}”. <button type="button" id="emptySearchClear">Clear search</button>`
     : "No guides match your search.";
 
-  document.getElementById("emptySearchClear")?.addEventListener("click", clearGuideSearch);
+  document
+    .getElementById("emptySearchClear")
+    ?.addEventListener("click", clearGuideSearch);
 }
 
 function clearGuideSearch() {
@@ -447,15 +489,26 @@ searchInput.addEventListener("keydown", (event) => {
 
 document.querySelectorAll(".nav-item").forEach((item) => {
   item.addEventListener("click", () => {
-    document.querySelectorAll(".nav-item").forEach((navItem) => navItem.classList.remove("active"));
+    document
+      .querySelectorAll(".nav-item")
+      .forEach((navItem) => navItem.classList.remove("active"));
     item.classList.add("active");
 
     const section = item.dataset.section;
+
     if (section === "home") {
       window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (section === "emergency") {
+      setModal(true);
     } else {
       const target = document.getElementById(section);
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      if (target) {
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
     }
     if (window.innerWidth <= 760) setMenu(false);
   });
@@ -472,8 +525,18 @@ document.getElementById("viewAllButton").addEventListener("click", () => {
 });
 
 const guideIds = [
-  "cpr", "bleeding", "burns", "choking", "shock", "fracture",
-  "allergy", "nosebleed", "heat", "hypothermia", "poisoning", "seizure"
+  "cpr",
+  "bleeding",
+  "burns",
+  "choking",
+  "shock",
+  "fracture",
+  "allergy",
+  "nosebleed",
+  "heat",
+  "hypothermia",
+  "poisoning",
+  "seizure",
 ];
 guideCards.forEach((card, index) => {
   card.addEventListener("click", () => setGuideModal(true, guideIds[index]));
@@ -503,7 +566,7 @@ function updateKitProgress() {
     `${checked.length} of ${checklistInputs.length} ready`;
   localStorage.setItem(
     "firstAidKit",
-    JSON.stringify(checked.map((input) => input.value))
+    JSON.stringify(checked.map((input) => input.value)),
   );
   updateNotifications();
 }
@@ -557,7 +620,7 @@ document.getElementById("profileForm").addEventListener("submit", (event) => {
   const profile = {
     name: document.getElementById("displayNameInput").value.trim(),
     email: document.getElementById("emailInput").value.trim(),
-    preference: document.getElementById("accountPreference").value
+    preference: document.getElementById("accountPreference").value,
   };
   localStorage.setItem("firstAidProfile", JSON.stringify(profile));
   updateProfileDisplay(profile);
@@ -578,8 +641,9 @@ document.getElementById("settingsForm").addEventListener("submit", (event) => {
     reduceMotion: document.getElementById("reduceMotionSetting").checked,
     notifications: document.getElementById("notificationsSetting").checked,
     kitReminder: document.getElementById("kitReminderSetting").checked,
-    emergencyNumber: document.getElementById("emergencyNumberSetting").value.trim() || "911",
-    confirmCall: document.getElementById("confirmCallSetting").checked
+    emergencyNumber:
+      document.getElementById("emergencyNumberSetting").value.trim() || "911",
+    confirmCall: document.getElementById("confirmCallSetting").checked,
   };
   localStorage.setItem("firstAidSettings", JSON.stringify(settings));
   applySettings(settings);
@@ -602,10 +666,14 @@ saveGuideButton.addEventListener("click", () => {
   if (!activeGuideId) return;
   const saved = getSavedGuides();
   const alreadySaved = saved.includes(activeGuideId);
-  setSavedGuides(alreadySaved
-    ? saved.filter((id) => id !== activeGuideId)
-    : [...saved, activeGuideId]);
-  saveGuideButton.textContent = alreadySaved ? "Save guide" : "Remove from saved guides";
+  setSavedGuides(
+    alreadySaved
+      ? saved.filter((id) => id !== activeGuideId)
+      : [...saved, activeGuideId],
+  );
+  saveGuideButton.textContent = alreadySaved
+    ? "Save guide"
+    : "Remove from saved guides";
   saveGuideButton.classList.toggle("saved", !alreadySaved);
   showToast(alreadySaved ? "Guide removed" : "Guide saved");
 });
@@ -620,37 +688,42 @@ function updateNotifications() {
     return;
   }
 
-  const kitCount = [...document.querySelectorAll("#checklistItems input")]
-    .filter((input) => input.checked).length;
+  const kitCount = [
+    ...document.querySelectorAll("#checklistItems input"),
+  ].filter((input) => input.checked).length;
   const kitTotal = document.querySelectorAll("#checklistItems input").length;
   if (settings.kitReminder && kitCount < kitTotal) {
     notifications.push({
       title: "Emergency kit checklist",
       text: `${kitCount} of ${kitTotal} essentials are ready.`,
-      time: "Updated now"
+      time: "Updated now",
     });
   }
   if (getSavedGuides().length) {
     notifications.push({
       title: "Saved guides available",
       text: `${getSavedGuides().length} first aid guide${getSavedGuides().length === 1 ? "" : "s"} in your collection.`,
-      time: "Updated now"
+      time: "Updated now",
     });
   }
   if (!notifications.length) {
     notifications.push({
       title: "You are prepared",
       text: "No urgent preparation reminders.",
-      time: "Updated now"
+      time: "Updated now",
     });
   }
 
   notificationDropdown.querySelector("#notificationList").innerHTML =
-    notifications.map((item) =>
-      `<div class="notification-item"><strong>${item.title}</strong>${item.text}<br><small>${item.time}</small></div>`
-    ).join("");
+    notifications
+      .map(
+        (item) =>
+          `<div class="notification-item"><strong>${item.title}</strong>${item.text}<br><small>${item.time}</small></div>`,
+      )
+      .join("");
 
-  const hasUnread = localStorage.getItem("firstAidNotificationsRead") !== "true";
+  const hasUnread =
+    localStorage.getItem("firstAidNotificationsRead") !== "true";
   document.getElementById("notificationDot").hidden = !hasUnread;
 }
 
@@ -665,7 +738,7 @@ document.querySelectorAll(".symptom-option").forEach((button) => {
       burn: "burns",
       choking: "choking",
       allergy: "allergy",
-      heat: "heat"
+      heat: "heat",
     };
     setGuideModal(true, guideBySymptom[button.dataset.symptom]);
   });
