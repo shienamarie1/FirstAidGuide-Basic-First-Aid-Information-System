@@ -5,7 +5,13 @@
     step/3,
     is_emergency/1,
     find_guide/2,
-    guides_for_category/2
+    guides_for_category/2,
+    symptom_guide/2,
+    recommend_for_symptoms/2,
+    emergency_status/2,
+    count_steps/2,
+    kit_status/2,
+    ordered_emergency_guides/1
 ]).
 :- use_module(library(pairs)).
 
@@ -115,6 +121,59 @@ find_guide(Query, GuideId) :-
 guides_for_category(Category, Guides) :-
     findall(Priority-GuideId,
             guide(GuideId, _, Category, _, _, Priority),
+            Pairs),
+    keysort(Pairs, SortedPairs),
+    pairs_values(SortedPairs, Guides).
+
+% Symptom-to-guide facts used by the web application's triage flow.
+symptom_guide(not_breathing, cpr).
+symptom_guide(unresponsive, cpr).
+symptom_guide(heavy_bleeding, bleeding).
+symptom_guide(burn, burns).
+symptom_guide(choking, choking).
+symptom_guide(shock, shock).
+symptom_guide(fracture, fracture).
+symptom_guide(allergy, allergy).
+symptom_guide(anaphylaxis, allergy).
+symptom_guide(nosebleed, nosebleed).
+symptom_guide(heat, heat).
+symptom_guide(hypothermia, hypothermia).
+symptom_guide(poisoning, poisoning).
+symptom_guide(seizure, seizure).
+
+% Recursive list processing: recommend the first recognized symptom.
+recommend_for_symptoms([], general).
+recommend_for_symptoms([Symptom|_Rest], Guide) :-
+    symptom_guide(Symptom, Guide),
+    !.
+recommend_for_symptoms([_|Rest], Guide) :-
+    recommend_for_symptoms(Rest, Guide).
+
+% A life-threatening symptom determines the emergency status.
+emergency_status(Symptoms, urgent) :-
+    member(Symptom, Symptoms),
+    symptom_guide(Symptom, Guide),
+    is_emergency(Guide),
+    !.
+emergency_status(_, routine).
+
+% Recursion counts the knowledge-base steps for a guide.
+count_steps(GuideId, Count) :-
+    findall(Number, step(GuideId, Number, _), Numbers),
+    length(Numbers, Count).
+
+% List processing for preparedness checklist data.
+kit_status(ReadyItems, MissingItems) :-
+    Required = [bandages, gloves, antiseptic, cold_pack, contact_list, flashlight],
+    findall(Item, (
+        member(Item, Required),
+        \+ member(Item, ReadyItems)
+    ), MissingItems).
+
+% Ordered emergency guides demonstrate sorting and backtracking.
+ordered_emergency_guides(Guides) :-
+    findall(Priority-GuideId,
+            (guide(GuideId, _, 'Emergency', _, _, Priority)),
             Pairs),
     keysort(Pairs, SortedPairs),
     pairs_values(SortedPairs, Guides).

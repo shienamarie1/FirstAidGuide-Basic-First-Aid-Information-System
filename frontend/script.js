@@ -25,6 +25,12 @@ const settingsModal = document.getElementById("settingsModal");
 const settingsModalClose = document.getElementById("settingsModalClose");
 const savedGuidesModal = document.getElementById("savedGuidesModal");
 const savedGuidesModalClose = document.getElementById("savedGuidesModalClose");
+const plotTwistModal = document.getElementById("plotTwistModal");
+const plotTwistModalClose = document.getElementById("plotTwistModalClose");
+const plotTwistAction = document.getElementById("plotTwistAction");
+const secondPlotTwistModal = document.getElementById("secondPlotTwistModal");
+const secondPlotTwistModalClose = document.getElementById("secondPlotTwistModalClose");
+const secondPlotTwistAction = document.getElementById("secondPlotTwistAction");
 const saveGuideButton = document.getElementById("saveGuideButton");
 let activeGuideId = null;
 
@@ -287,6 +293,32 @@ function setSavedGuidesModal(open) {
   if (open) savedGuidesModalClose.focus();
 }
 
+function setPlotTwistModal(open) {
+  plotTwistModal.classList.toggle("visible", open);
+  overlay.classList.toggle("visible", open);
+  if (open) plotTwistModalClose.focus();
+}
+
+function setSecondPlotTwistModal(open) {
+  secondPlotTwistModal.classList.toggle("visible", open);
+  overlay.classList.toggle("visible", open);
+  if (open) secondPlotTwistModalClose.focus();
+}
+
+let brandClickCount = 0;
+let secretWord = "";
+let guideViewCount = 0;
+
+function activateSecondPlotTwist() {
+  if (localStorage.getItem("secondPlotTwistSeen") === "true") return;
+  localStorage.setItem("secondPlotTwistSeen", "true");
+  document.body.classList.add("emergency-override");
+  setSecondPlotTwistModal(true);
+  window.setTimeout(() => {
+    document.body.classList.remove("emergency-override");
+  }, 8000);
+}
+
 function renderSavedGuides() {
   const list = document.getElementById("savedGuidesList");
   const ids = getSavedGuides();
@@ -395,7 +427,8 @@ overlay.addEventListener("click", () => {
   setProfileModal(false);
   setSettingsModal(false);
   setSavedGuidesModal(false);
-  setSavedGuidesModal(false);
+  setPlotTwistModal(false);
+  setSecondPlotTwistModal(false);
   closeDropdowns();
 });
 emergencyButton.addEventListener("click", () => {
@@ -414,11 +447,29 @@ settingsModalClose.addEventListener("click", () => setSettingsModal(false));
 savedGuidesModalClose.addEventListener("click", () =>
   setSavedGuidesModal(false),
 );
+plotTwistModalClose.addEventListener("click", () => setPlotTwistModal(false));
+plotTwistAction.addEventListener("click", () => {
+  setPlotTwistModal(false);
+  document.getElementById("guides").scrollIntoView({ behavior: "smooth" });
+});
+secondPlotTwistModalClose.addEventListener("click", () => {
+  setSecondPlotTwistModal(false);
+  document.body.classList.remove("emergency-override");
+});
+secondPlotTwistAction.addEventListener("click", () => {
+  setSecondPlotTwistModal(false);
+  document.body.classList.remove("emergency-override");
+  document.getElementById("preparedness").scrollIntoView({ behavior: "smooth" });
+});
 
 document.addEventListener("keydown", (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
     searchInput.focus();
+  }
+  if (/^[a-z]$/i.test(event.key)) {
+    secretWord = (secretWord + event.key.toLowerCase()).slice(-5);
+    if (secretWord === "twist") activateSecondPlotTwist();
   }
   if (event.key === "Escape") {
     setModal(false);
@@ -426,6 +477,8 @@ document.addEventListener("keydown", (event) => {
     setChecklistModal(false);
     setProfileModal(false);
     setSettingsModal(false);
+    setPlotTwistModal(false);
+    setSecondPlotTwistModal(false);
     setMenu(false);
     closeDropdowns();
   }
@@ -433,6 +486,14 @@ document.addEventListener("keydown", (event) => {
 
 function runGuideSearch() {
   const query = searchInput.value.trim().toLowerCase();
+  if (query === "plot twist") {
+    setPlotTwistModal(true);
+    return;
+  }
+  if (query === "plot twist 2") {
+    activateSecondPlotTwist();
+    return;
+  }
   const terms = query.split(/\s+/).filter(Boolean);
   let matches = 0;
 
@@ -479,6 +540,11 @@ searchInput.addEventListener("keydown", (event) => {
     clearGuideSearch();
   }
   if (event.key === "Enter") {
+    if (searchInput.value.trim().toLowerCase() === "plot twist") {
+      event.preventDefault();
+      setPlotTwistModal(true);
+      return;
+    }
     const firstResult = guideCards.find((card) => !card.hidden);
     if (firstResult) {
       event.preventDefault();
@@ -518,6 +584,12 @@ document.getElementById("exploreButton").addEventListener("click", () => {
   document.getElementById("guides").scrollIntoView({ behavior: "smooth" });
 });
 
+document.getElementById("brandLogo").addEventListener("click", (event) => {
+  event.preventDefault();
+  brandClickCount += 1;
+  if (brandClickCount === 3) activateSecondPlotTwist();
+});
+
 document.getElementById("viewAllButton").addEventListener("click", () => {
   searchInput.value = "";
   searchInput.dispatchEvent(new Event("input"));
@@ -539,7 +611,11 @@ const guideIds = [
   "seizure",
 ];
 guideCards.forEach((card, index) => {
-  card.addEventListener("click", () => setGuideModal(true, guideIds[index]));
+  card.addEventListener("click", () => {
+    guideViewCount += 1;
+    if (guideViewCount === 3) activateSecondPlotTwist();
+    setGuideModal(true, guideIds[index]);
+  });
   card.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
@@ -731,7 +807,7 @@ notificationButton.addEventListener("click", updateNotifications);
 updateNotifications();
 
 document.querySelectorAll(".symptom-option").forEach((button) => {
-  button.addEventListener("click", () => {
+  button.addEventListener("click", async () => {
     const guideBySymptom = {
       breathing: "cpr",
       bleeding: "bleeding",
@@ -740,7 +816,26 @@ document.querySelectorAll(".symptom-option").forEach((button) => {
       allergy: "allergy",
       heat: "heat",
     };
-    setGuideModal(true, guideBySymptom[button.dataset.symptom]);
+    let guideId = guideBySymptom[button.dataset.symptom];
+    try {
+      const response = await fetch(
+        `../src/prolog_api.php?action=triage&symptoms=${encodeURIComponent(button.dataset.symptom)}`,
+      );
+      if (response.ok) {
+        const result = await response.json();
+        if (result.guide && result.guide !== "general") {
+          guideId = result.guide;
+          showToast(
+            result.status === "urgent"
+              ? "SWI-Prolog marked this as urgent"
+              : "SWI-Prolog found a matching guide",
+          );
+        }
+      }
+    } catch {
+      showToast("SWI-Prolog unavailable; using the built-in guide");
+    }
+    setGuideModal(true, guideId);
   });
 });
 
