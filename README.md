@@ -132,6 +132,12 @@ Replace these role placeholders with the actual student names before submission:
 - Show the invalid-guide or unknown-symptom fallback.
 - Each member should explain assigned logic, integration, or documentation work.
 
+## Demo Video Presentation
+
+[First Aid Guide - Basic First Aid Information System](https://youtu.be/_M-I0ShWxSs?si=XwvrYMbx6jttj5_o)
+
+👉 [Watch the Demo Video](dhttps://www.youtube.com/watch?v=_M-I0ShWxSs)
+
 ## Repository
 
 https://github.com/shienamarie1/FirstAidGuide-Basic-First-Aid-Information-System
